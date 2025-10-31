@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body { @apply bg-base text-gray-200 antialiased; }
+
+/* Reusable card with darker, bolder (but translucent) outline */
+.card { @apply bg-surface rounded-card border border-subtle shadow-card; }
+
+/* Recharts perf tweaks */
+.recharts-wrapper,
+.recharts-surface,
+.recharts-tooltip-wrapper {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.recharts-tooltip-wrapper {
+  transition: none !important;      /* no layout/transform transitions */
+  pointer-events: none !important;  /* never capture the mouse */
+}
+
